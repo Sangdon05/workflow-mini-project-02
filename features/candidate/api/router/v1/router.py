@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter
 from fastapi.params import Query
 
-from features.candidate.api.router.schemas import (
+from features.candidate.api.schemas import (
     CandidateDossierResponse,
     CandidateListQuery,
     CandidateListResponse,

@@ -19,7 +19,7 @@ class CandidateListQuery(BaseModel):
     """지원자 이력서/포트폴리오 분석 내역"""
 
     offset: int = Field(0, description="요청할 페이지", ge=0)
-    limit: int = Field(20, description="요청한 페이지에 최대 아이템 개수", ge=20)
+    limit: int = Field(20, description="요청한 페이지에 최대 아이템 개수", ge=1)
 
 
 class CandidateStatus(StrEnum):
