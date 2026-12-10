@@ -1,8 +1,9 @@
-from config import settings
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from psycopg import AsyncConnection
 from psycopg.rows import DictRow, dict_row
 from psycopg_pool import AsyncConnectionPool
+
+from shared.config import settings
 
 
 class DatabaseManager:
@@ -16,6 +17,7 @@ class DatabaseManager:
         self.pool = AsyncConnectionPool(
             conninfo=self.db_url,
             max_size=settings.MAX_POOL_SIZE,
+            open=False,
             kwargs={
                 "autocommit": True,
                 "row_factory": dict_row,
